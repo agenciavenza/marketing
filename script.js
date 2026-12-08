@@ -216,35 +216,6 @@
   });
 })();
 
-// About section: video play/pause with overlay button.
-(() => {
-  const video = document.getElementById('about-video');
-  const btn   = document.getElementById('about-play-btn');
-  const wrap  = video ? video.closest('.about__video-wrap') : null;
-  if (!video || !btn || !wrap) return;
-
-  const setPlaying = (playing) => {
-    btn.classList.toggle('is-hidden', playing);
-    wrap.classList.toggle('is-playing', playing);
-  };
-
-  // Toggle on button click or clicking the video
-  const toggle = () => {
-    if (video.paused) {
-      video.play();
-    } else {
-      video.pause();
-    }
-  };
-
-  btn.addEventListener('click', toggle);
-  video.addEventListener('click', toggle);
-
-  video.addEventListener('play',  () => setPlaying(true));
-  video.addEventListener('pause', () => setPlaying(false));
-  video.addEventListener('ended', () => setPlaying(false));
-})();
-
 // Team: always-expanded. Clicking a thumbnail triggers a FLIP swap animation.
 (() => {
   const stage = document.querySelector('.team__stage');
@@ -262,12 +233,6 @@
       role: 'Founder & Creative Director',
       photo: 'Images/socios/ruan bueno.webp',
       bio: 'Diretor Criativo focado em unir objetivo, ideia e propósito em cada criação. Ruan atua com produção de materiais gráficos para diversos setores e mercados, entregando resultados altamente técnicos com eficiência. Entre os projetos notórios que participou estão o Grupo Rafain, Moducasa, Kless e Itaipu Parquetec.'
-    },
-    {
-      name: 'Liedson Cavalheiro',
-      role: 'Founder & Sales Director',
-      photo: 'Images/socios/liedon cavalheiro.webp',
-      bio: 'Diretor Comercial, Videomaker e Gestor de Tráfego. Liedson esteve à frente da produção audiovisual e na performance de campanhas de grandes marcas, unindo estratégias de audiovisual para social media com a distribuição desses materiais em múltiplos canais. Hábil para entender a necessidade de cada cliente e encontrar a solução que trará o melhor resultado.'
     }
   ];
 
@@ -386,6 +351,7 @@
       clip.remove();
       buildThumbs(nextIdx);
       mainPhoto.src           = m.photo;
+      mainPhoto.alt           = m.name;
       mainPhoto.style.opacity = '1';
       animating = false;
     }, DURATION);
